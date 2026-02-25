@@ -7,8 +7,7 @@ plugins {
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
     id("com.android.application")
-    id("com.google.gms.google-services") version "4.4.4" apply false
-    apply plugin: 'com.google.gms.google-services'
+    id "com.google.gms.google-services"
 }
 
 android {
@@ -35,7 +34,6 @@ android {
         multiDexEnabled true
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        classpath 'com.google.gms:google-services:4.3.8'
     }
 
     buildTypes {
@@ -52,5 +50,5 @@ flutter {
 }
 
 dependencies {
-  implementation 'com.android.support:multidex:1.0.3'
+    implementation platform('com.google.firebase:firebase-bom:34.9.0')
 }

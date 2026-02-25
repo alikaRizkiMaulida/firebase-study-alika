@@ -46,17 +46,20 @@ class AuthController extends GetxController {
       );
 
       if (!cred.user!.emailVerified) {
-        await _auth.signOut();
-
         Get.defaultDialog(
           title: "Email Not Verified",
           middleText: "Please verify your email first.",
           textConfirm: "Resend",
-          onConfirm: () => resendVerification(),
+          onConfirm: () async {
+            await cred.user!.sendEmailVerification();
+            Get.back();
+            Get.snackbar("Sent", "Verification email resent");
+          },
         );
-      } else {
-        Get.offAllNamed("/home");
+        return;
       }
+
+      Get.offAllNamed("/home");
     } on FirebaseAuthException catch (e) {
       Get.snackbar("Login Failed", e.message ?? "");
     } finally {
